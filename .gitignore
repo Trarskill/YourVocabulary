@@ -14,3 +14,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Removing GitHub’s warning "Security and quality"
+app/google-services.json

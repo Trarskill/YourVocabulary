@@ -7,29 +7,55 @@
     android:background="@color/colorBackground"
     android:padding="@dimen/padding_screen">
 
+    <!-- Кнопка дострокового завершення тесту -->
     <Button
-        android:id="@+id/btnExitTest"
+        android:id="@+id/btnFinishEarly"
         style="?attr/materialButtonOutlinedStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
-        android:text="@string/btn_back_to_settings"
-        android:textColor="@color/colorPrimary"
-        app:strokeColor="@color/colorPrimary" />
+        android:text="@string/btn_finish_test"
+        android:textColor="@color/color_incorrect"
+        app:strokeColor="@color/color_incorrect" />
 
     <TextView
         android:id="@+id/tvTimer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignTop="@id/btnExitTest"
-        android:layout_alignBottom="@id/btnExitTest"
+        android:layout_alignTop="@id/btnFinishEarly"
+        android:layout_alignBottom="@id/btnFinishEarly"
         android:layout_alignParentEnd="true"
         android:gravity="center_vertical"
         android:text="00:20"
         android:textColor="@color/colorAccent"
         android:textSize="20sp"
         android:textStyle="bold" />
+
+    <!-- Банер попередження про відсутність зв'язку з Firestore -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardOfflineWarning"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/btnFinishEarly"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="#FFF3CD"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#FFEEBA"
+        app:strokeWidth="1dp">
+
+        <TextView
+            android:id="@+id/tvOfflineWarning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="@string/msg_offline_dictionary"
+            android:textColor="#856404"
+            android:textSize="13sp" />
+    </com.google.android.material.card.MaterialCardView>
 
     <Button
         android:id="@+id/btnContinue"
@@ -52,12 +78,23 @@
         android:textStyle="bold"
         android:visibility="gone" />
 
+    <TextView
+        android:id="@+id/tvUserAnswer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/tvCorrectAnswer"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <FrameLayout
         android:id="@+id/contentFrame"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@id/tvCorrectAnswer"
-        android:layout_below="@id/btnExitTest"
+        android:layout_above="@id/tvUserAnswer"
+        android:layout_below="@id/cardOfflineWarning"
         android:layout_marginTop="12dp"
         android:layout_marginBottom="12dp">
 
@@ -68,6 +105,7 @@
             android:layout_gravity="center"
             android:visibility="gone" />
 
+        <!-- Основний екран питання -->
         <ScrollView
             android:id="@+id/scrollContent"
             android:layout_width="match_parent"
@@ -186,18 +224,168 @@
                         android:text="@string/btn_check" />
                 </RelativeLayout>
 
-                <TextView
-                    android:id="@+id/tvUserAnswer"
+            </RelativeLayout>
+        </ScrollView>
+
+        <!-- Красивий екран підсумків тесту (показується при завершенні) -->
+        <ScrollView
+            android:id="@+id/layoutResultContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="12dp">
+
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/cardWord"
-                    android:layout_marginTop="@dimen/margin_section"
-                    android:gravity="center"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
+                    app:cardBackgroundColor="@color/cardBackground"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="3dp"
+                    app:strokeColor="@color/btn_disabled_bg"
+                    app:strokeWidth="1dp">
 
-            </RelativeLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="24dp">
+
+                        <TextView
+                            android:id="@+id/tvResultHeader"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/dialog_result_title"
+                            android:textColor="@color/textColorPrimary"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvResultPercent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:text="80%"
+                            android:textColor="@color/colorPrimary"
+                            android:textSize="48sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvResultSubtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Результат тестування"
+                            android:textColor="@color/textColorSecondary"
+                            android:textSize="14sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="24dp"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvResultCorrectCount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0"
+                                    android:textColor="@color/color_correct"
+                                    android:textSize="26sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Правильно"
+                                    android:textColor="@color/textColorSecondary"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvResultWrongCount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0"
+                                    android:textColor="@color/color_incorrect"
+                                    android:textSize="26sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Неправильно"
+                                    android:textColor="@color/textColorSecondary"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvResultTotalCount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0"
+                                    android:textColor="@color/textColorPrimary"
+                                    android:textSize="26sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Усього слів"
+                                    android:textColor="@color/textColorSecondary"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvSyncStatus"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:gravity="center"
+                            android:text="Статистику збережено у профіль"
+                            android:textColor="@color/textColorSecondary"
+                            android:textSize="13sp" />
+
+                        <Button
+                            android:id="@+id/btnReturnToSettingsFromResult"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/button_height"
+                            android:layout_marginTop="20dp"
+                            android:backgroundTint="@color/colorPrimary"
+                            android:text="@string/dialog_result_ok" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
         </ScrollView>
     </FrameLayout>
 
