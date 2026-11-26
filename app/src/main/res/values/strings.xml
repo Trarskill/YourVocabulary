@@ -44,10 +44,20 @@
     <string name="label_user_answer">Ваша відповідь: %1$s</string>
     <string name="feedback_correct">Чудово!</string>
     <string name="feedback_incorrect">Неправильно</string>
+    <string name="btn_finish_test">Завершити</string>
 
     <!-- Результати -->
     <string name="dialog_result_title">Тест завершено!</string>
     <string name="dialog_result_message">Ваш результат:\nПравильних відповідей: %1$d з %2$d\nПомилок: %3$d</string>
     <string name="dialog_result_ok">OK</string>
     <string name="time_out_msg">Час вичерпано!</string>
+
+    <!-- Профіль -->
+    <string name="msg_offline_dictionary">Немає з\'єднання з хмарою (Firestore). Використовується локальний словник.</string>
+    <string name="btn_profile">Профіль</string>
+    <string name="title_auth">Обліковий запис</string>
+    <string name="subtitle_auth">Увійдіть або зареєструйтесь, щоб зберігати прогрес вивчених слів у хмарі.</string>
+    <string name="btn_login">Увійти</string>
+    <string name="btn_register">Зареєструватися</string>
+    <string name="btn_logout">Вийти з акаунту</string>
 </resources>

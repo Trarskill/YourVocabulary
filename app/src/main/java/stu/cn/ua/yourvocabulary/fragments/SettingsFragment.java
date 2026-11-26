@@ -58,6 +58,9 @@ public class SettingsFragment extends Fragment {
         Button btnNext = view.findViewById(R.id.btnNext);
         btnNext.setOnClickListener(v -> goToTestTypeScreen());
 
+        Button btnOpenProfile = view.findViewById(R.id.btnOpenProfile);
+        btnOpenProfile.setOnClickListener(v -> router.openProfileScreen());
+
         if (savedInstanceState != null) {
             restoreState(savedInstanceState);
         }

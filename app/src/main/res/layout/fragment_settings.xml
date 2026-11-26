@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -15,18 +16,30 @@
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
             android:layout_alignParentTop="true"
-            android:layout_centerHorizontal="true"
+            android:layout_marginTop="6dp"
             android:text="@string/title_settings"
             android:textColor="@color/textColorPrimary"
             android:textSize="@dimen/text_size_title"
             android:textStyle="bold" />
 
+        <Button
+            android:id="@+id/btnOpenProfile"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentEnd="true"
+            android:text="@string/btn_profile"
+            android:textColor="@color/colorPrimary"
+            app:strokeColor="@color/colorPrimary" />
+
         <TextView
             android:id="@+id/tvLangLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/tvTitle"
+            android:layout_below="@id/btnOpenProfile"
             android:layout_alignParentStart="true"
             android:layout_marginTop="@dimen/margin_section"
             android:text="@string/label_language"

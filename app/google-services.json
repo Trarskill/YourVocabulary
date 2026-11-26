@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "519563908113",
+    "project_id": "yourvocabulary",
+    "storage_bucket": "yourvocabulary.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:519563908113:android:14ecbedcb78693603c8db0",
+        "android_client_info": {
+          "package_name": "stu.cn.ua.yourvocabulary"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "519563908113-p0lsveul3cu0ut4mp3ibeteq4gghuarh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "stu.cn.ua.yourvocabulary",
+            "certificate_hash": "838eb959db26591918f00ead1136bf11bfb94818"
+          }
+        },
+        {
+          "client_id": "519563908113-miu613algqu0c37cr51luui5ffn8nm4c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWBP9EGOxNfCb0g9As6U18cGFotNsPpNw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "519563908113-miu613algqu0c37cr51luui5ffn8nm4c.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
